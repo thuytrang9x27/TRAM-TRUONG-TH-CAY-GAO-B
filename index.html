@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trạm Cổng Trường Tiểu học Cây Gáo B – Bình dân học vụ số 360°</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background-color: #f0f6ff;
+      color: #0f172a;
+      font-size: 18px;
+    }
+    .tab-active {
+      background-color: #0b4f9c;
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(11, 79, 156, 0.28);
+    }
+    .step-badge {
+      min-width: 2.25rem;
+      height: 2.25rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9999px;
+      font-weight: 800;
+    }
+    @keyframes pulseSoft {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+    }
+    .cta-pulse {
+      animation: pulseSoft 2.5s infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-16">
+
+  <!-- Header -->
+  <header class="bg-gradient-to-r from-blue-900 via-blue-800 to-sky-700 text-white py-6 px-4 shadow-lg">
+    <div class="max-w-4xl mx-auto text-center">
+      <div class="inline-block bg-yellow-400 text-blue-950 font-extrabold text-xs sm:text-sm px-4 py-1 rounded-full mb-2">
+        TRẠM BÌNH DÂN HỌC VỤ SỐ 360° • CỔNG TRƯỜNG TIỂU HỌC CÂY GÁO B
+      </div>
+      <h1 class="text-2xl md:text-4xl font-extrabold tracking-tight">
+        🏫 GÓC SỐ CHO PHỤ HUYNH
+      </h1>
+      <p class="mt-2 text-blue-100 text-base md:text-xl font-medium">
+        5 phút chờ đón con: Xem nhanh hướng dẫn đóng học phí, tra cứu điểm &amp; cảnh giác lừa đảo
+      </p>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 mt-6 space-y-6">
+
+    <!-- Thanh điều hướng 3 mục -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 bg-white p-2 rounded-2xl shadow-md">
+      <button type="button" id="btnTabTuition" onclick="switchTab('tuition')"
+        class="tab-active py-3.5 px-3 rounded-xl font-extrabold text-base md:text-lg transition">
+        💳 Đóng học phí
+      </button>
+      <button type="button" id="btnTabLookup" onclick="switchTab('lookup')"
+        class="py-3.5 px-3 rounded-xl font-extrabold text-base md:text-lg text-slate-800 hover:bg-blue-50 transition">
+        📱 Tra cứu điểm &amp; TB
+      </button>
+      <button type="button" id="btnTabAlert" onclick="switchTab('alert')"
+        class="py-3.5 px-3 rounded-xl font-extrabold text-base md:text-lg text-slate-800 hover:bg-blue-50 transition">
+        🚨 Cảnh giác giả mạo
+      </button>
+    </div>
+
+    <!-- MỤC 1: ĐÓNG HỌC PHÍ & TIỀN ĂN KHÔNG TIỀN MẶT -->
+    <section id="sectionTuition" class="space-y-5">
+      <div class="bg-white rounded-3xl p-5 md:p-7 shadow-lg border-2 border-amber-300 space-y-5">
+        <div class="flex items-start justify-between gap-3">
+          <h2 class="text-xl md:text-2xl font-extrabold text-blue-900">
+            💳 3 bước đóng học phí &amp; tiền ăn qua app ngân hàng
+          </h2>
+          <button type="button" onclick="speakSection('tuition')"
+            class="shrink-0 bg-blue-700 hover:bg-blue-800 text-white font-bold px-3.5 py-2 rounded-xl text-sm shadow">
+            🔊 Nghe đọc
+          </button>
+        </div>
+
+        <ol class="space-y-3.5 text-base md:text-lg">
+          <li class="flex gap-3.5 items-start bg-amber-50 p-4 rounded-2xl border border-amber-200">
+            <span class="step-badge bg-amber-500 text-blue-950">1</span>
+            <div>
+              <div class="font-extrabold text-slate-900">Mở ứng dụng ngân hàng &rarr; Chọn “Học phí”</div>
+              <p class="text-slate-700 text-base mt-1">Vào mục <strong>Thanh toán hóa đơn</strong> &rarr; chọn <strong>Học phí / Giáo dục</strong>.</p>
+            </div>
+          </li>
+          <li class="flex gap-3.5 items-start bg-amber-50 p-4 rounded-2xl border border-amber-200">
+            <span class="step-badge bg-amber-500 text-blue-950">2</span>
+            <div>
+              <div class="font-extrabold text-slate-900">Chọn trường &amp; tìm tên con</div>
+              <p class="text-slate-700 text-base mt-1">Chọn <strong>Trường Tiểu học Cây Gáo B</strong> &rarr; nhập <strong>Mã học sinh</strong> hoặc <strong>Họ tên / Lớp</strong> của con.</p>
+            </div>
+          </li>
+          <li class="flex gap-3.5 items-start bg-amber-50 p-4 rounded-2xl border border-amber-200">
+            <span class="step-badge bg-amber-500 text-blue-950">3</span>
+            <div>
+              <div class="font-extrabold text-slate-900">Kiểm tra kỹ trước khi xác nhận</div>
+              <p class="text-slate-700 text-base mt-1">Đối chiếu đúng <strong>Họ tên con, Lớp, Số tiền</strong> rồi mới bấm xác nhận thanh toán và lưu biên lai.</p>
+            </div>
+          </li>
+        </ol>
+
+        <!-- Nút mở thẳng Sandbox -->
+        <a href="https://thuytrang2794-syber.github.io/HOC-LIEU-1-PHUT---SANDBOX/" target="_blank" rel="noopener noreferrer"
+          class="cta-pulse block w-full text-center bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-600 hover:to-yellow-500 text-blue-950 font-extrabold py-4 px-5 rounded-2xl text-lg md:text-xl shadow-lg transition">
+          🛡️ BẤM VÀO ĐÂY: Tập đóng học phí giả lập (Sandbox)
+        </a>
+        <p class="text-center text-sm text-slate-600">
+          Thực hành thoải mái trên giao diện mô phỏng — <strong>an toàn, không sợ sai sót, không trừ tiền thật</strong>.
+        </p>
+      </div>
+    </section>
+
+    <!-- MỤC 2: TRA CỨU ĐIỂM & THÔNG BÁO TỪ TRƯỜNG -->
+    <section id="sectionLookup" class="hidden space-y-5">
+      <div class="bg-white rounded-3xl p-5 md:p-7 shadow-lg border-2 border-emerald-300 space-y-5">
+        <div class="flex items-start justify-between gap-3">
+          <h2 class="text-xl md:text-2xl font-extrabold text-emerald-900">
+            📱 Tra cứu điểm &amp; thông báo từ nhà trường
+          </h2>
+          <button type="button" onclick="speakSection('lookup')"
+            class="shrink-0 bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-3.5 py-2 rounded-xl text-sm shadow">
+            🔊 Nghe đọc
+          </button>
+        </div>
+
+        <ol class="space-y-3.5 text-base md:text-lg">
+          <li class="flex gap-3.5 items-start bg-emerald-50 p-4 rounded-2xl border border-emerald-200">
+            <span class="step-badge bg-emerald-700 text-white">1</span>
+            <div>
+              <div class="font-extrabold text-slate-900">Đăng nhập Sổ liên lạc điện tử / Ứng dụng của trường</div>
+              <p class="text-slate-700 text-base mt-1">Sử dụng <strong>số điện thoại đã đăng ký với giáo viên chủ nhiệm</strong> (hoặc tài khoản do nhà trường cấp) để đăng nhập. Tuyệt đối không đăng nhập vào đường link lạ ngoài ứng dụng.</p>
+            </div>
+          </li>
+          <li class="flex gap-3.5 items-start bg-emerald-50 p-4 rounded-2xl border border-emerald-200">
+            <span class="step-badge bg-emerald-700 text-white">2</span>
+            <div>
+              <div class="font-extrabold text-slate-900">Xem lịch học &amp; kết quả học tập</div>
+              <p class="text-slate-700 text-base mt-1">Chọn mục <strong>Thời khóa biểu</strong> để nhắc con chuẩn bị sách vở, và mục <strong>Bảng điểm / Nhận xét</strong> để theo dõi sự tiến bộ của con theo từng môn.</p>
+            </div>
+          </li>
+          <li class="flex gap-3.5 items-start bg-emerald-50 p-4 rounded-2xl border border-emerald-200">
+            <span class="step-badge bg-emerald-700 text-white">3</span>
+            <div>
+              <div class="font-extrabold text-slate-900">Theo dõi lịch họp phụ huynh &amp; thông báo GVCN</div>
+              <p class="text-slate-700 text-base mt-1">Bật <strong>thông báo (chuông)</strong> trên nhóm Zalo lớp chính thức và sổ liên lạc điện tử để không bỏ lỡ lịch họp, lịch nghỉ học, lịch thi.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="bg-blue-50 border-l-4 border-blue-600 p-4 rounded-r-2xl">
+          <div class="font-extrabold text-blue-900 text-base md:text-lg">💡 Quên mật khẩu sổ liên lạc?</div>
+          <p class="text-slate-700 text-base mt-1">Phụ huynh hãy liên hệ trực tiếp <strong>giáo viên chủ nhiệm</strong> trong giờ hành chính hoặc khi đón con để được hỗ trợ cấp lại, không nhờ người lạ trên mạng.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MỤC 3: CẢNH GIÁC GIẢ MẠO NHÀ TRƯỜNG -->
+    <section id="sectionAlert" class="hidden space-y-5">
+      <div class="bg-white rounded-3xl p-5 md:p-7 shadow-lg border-2 border-red-300 space-y-4">
+        <div class="flex items-start justify-between gap-3">
+          <h2 class="text-xl md:text-2xl font-extrabold text-red-800">
+            🚨 Cảnh giác chiêu lừa đảo giả mạo nhà trường
+          </h2>
+          <button type="button" onclick="speakSection('alert')"
+            class="shrink-0 bg-red-700 hover:bg-red-800 text-white font-bold px-3.5 py-2 rounded-xl text-sm shadow">
+            🔊 Nghe đọc
+          </button>
+        </div>
+
+        <div class="space-y-3.5">
+          <div class="bg-red-50 border-2 border-red-200 rounded-2xl p-4">
+            <div class="font-extrabold text-red-800 text-lg">1. “Con bị tai nạn, cần chuyển viện phí gấp”</div>
+            <p class="text-slate-800 text-base mt-1">Kẻ gian gọi điện hù dọa khiến phụ huynh hoảng loạn, ép chuyển tiền ngay vào tài khoản cá nhân lạ. <strong>Cách xử lý:</strong> Bình tĩnh cúp máy, gọi lại ngay cho <strong>giáo viên chủ nhiệm</strong> hoặc số điện thoại văn phòng nhà trường để kiểm chứng.</p>
+          </div>
+
+          <div class="bg-orange-50 border-2 border-orange-200 rounded-2xl p-4">
+            <div class="font-extrabold text-orange-900 text-lg">2. “Nộp phí đăng ký thi / bảo hiểm qua đường link lạ”</div>
+            <p class="text-slate-800 text-base mt-1">Đối tượng gửi tin nhắn giả danh thầy cô/hội phụ huynh kèm link lạ yêu cầu đóng tiền gấp hoặc nhập mã OTP. <strong>Cách xử lý:</strong> Nhà trường <strong>không thu phí qua link lạ</strong> hay tài khoản cá nhân không thông báo chính thức.</p>
+          </div>
+
+          <div class="bg-yellow-50 border-2 border-yellow-300 rounded-2xl p-4">
+            <div class="font-extrabold text-yellow-900 text-lg">3. Nguyên tắc vàng bảo vệ con &amp; gia đình</div>
+            <p class="text-slate-800 text-base mt-1">Luôn lưu sẵn số điện thoại <strong>GVCN &amp; Ban Giám hiệu</strong> trong danh bạ. Khi có tin nhắn nghi ngờ, tuyệt đối <strong>không bấm link – không đọc OTP – không chuyển tiền vội</strong>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KẾT NỐI TRỰC TIẾP GIA SƯ BÌNH DÂN SỐ (HỎI NHANH BẰNG GIỌNG NÓI) -->
+    <section class="bg-gradient-to-r from-indigo-900 to-blue-800 text-white rounded-3xl p-5 md:p-6 shadow-xl space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="text-xs font-extrabold uppercase tracking-wider text-yellow-300">HỖ TRỢ 24/7 BẰNG TIẾNG VIỆT</div>
+          <h3 class="text-xl md:text-2xl font-extrabold mt-0.5">🤖 Gia sư Bình dân số</h3>
+          <p class="text-blue-100 text-base mt-1">Cần hỏi nhanh cách dùng điện thoại hoặc kiểm tra tin nhắn lạ?</p>
+        </div>
+        <button type="button" onclick="toggleQuickVoice()"
+          class="shrink-0 bg-yellow-400 hover:bg-yellow-300 text-blue-950 font-extrabold py-3.5 px-6 rounded-2xl text-base md:text-lg shadow-lg transition flex items-center justify-center gap-2">
+          🎙️ <span id="quickMicText">Bấm hỏi bằng giọng nói</span>
+        </button>
+      </div>
+      <div id="quickVoiceResult" class="hidden bg-white/15 backdrop-blur rounded-2xl p-4 text-base md:text-lg border border-white/25"></div>
+      <div class="flex flex-wrap gap-2.5 pt-1">
+        <button type="button" onclick="stopSpeak()"
+          class="bg-white/20 hover:bg-white/30 text-white font-bold px-4 py-2 rounded-xl text-sm">
+          ⏹️ Dừng đọc
+        </button>
+        <a href="https://thuytrang2794-syber.github.io/HOC-LIEU-1-PHUT---SANDBOX/" target="_blank" rel="noopener noreferrer"
+          class="bg-white/20 hover:bg-white/30 text-white font-bold px-4 py-2 rounded-xl text-sm">
+          🎬 Xem Học liệu 1 phút &amp; Sandbox
+        </a>
+      </div>
+    </section>
+
+    <footer class="text-center text-sm text-slate-600 pt-1">
+      Mô hình <strong>Trạm Bình dân học vụ số 360°</strong> • Trường Tiểu học Cây Gáo B (Đồng Nai)
+    </footer>
+  </main>
+
+  <script>
+    function switchTab(tab) {
+      stopSpeak();
+      const map = {
+        tuition: ['sectionTuition', 'btnTabTuition'],
+        lookup: ['sectionLookup', 'btnTabLookup'],
+        alert: ['sectionAlert', 'btnTabAlert']
+      };
+      Object.keys(map).forEach(k => {
+        const sec = document.getElementById(map[k][0]);
+        const btn = document.getElementById(map[k][1]);
+        if (k === tab) {
+          sec.classList.remove('hidden');
+          btn.classList.add('tab-active');
+          btn.classList.remove('text-slate-800');
+        } else {
+          sec.classList.add('hidden');
+          btn.classList.remove('tab-active');
+          btn.classList.add('text-slate-800');
+        }
+      });
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'vi-VN';
+      utter.rate = 0.92;
+      const voices = window.speechSynthesis.getVoices();
+      const viVoice = voices.find(v => v.lang && v.lang.toLowerCase().includes('vi'));
+      if (viVoice) utter.voice = viVoice;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function stopSpeak() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+
+    function speakSection(type) {
+      if (type === 'tuition') {
+        speakText('Hướng dẫn ba bước đóng học phí và tiền ăn qua ứng dụng ngân hàng: Bước một, mở app ngân hàng và chọn Thanh toán hóa đơn, sau đó chọn Học phí. Bước hai, chọn Trường Tiểu học Cây Gáo B và nhập tên hoặc mã học sinh. Bước ba, kiểm tra kỹ họ tên con, lớp, số tiền rồi mới xác nhận. Phụ huynh có thể bấm nút màu vàng bên dưới để tập đóng thử trên phần mềm giả lập an toàn.');
+      } else if (type === 'lookup') {
+        speakText('Hướng dẫn tra cứu điểm và thông báo từ nhà trường: Bước một, đăng nhập sổ liên lạc điện tử bằng số điện thoại đã đăng ký với giáo viên chủ nhiệm. Bước hai, xem thời khóa biểu và bảng điểm nhận xét của con. Bước ba, bật thông báo trên nhóm Zalo lớp chính thức để không bỏ lỡ lịch họp phụ huynh và thông báo từ thầy cô.');
+      } else {
+        speakText('Cảnh giác giả mạo nhà trường: Một, nếu có cuộc gọi báo con bị tai nạn cần chuyển viện phí gấp, phụ huynh bình tĩnh cúp máy và gọi lại ngay cho giáo viên chủ nhiệm để kiểm chứng. Hai, nhà trường không thu phí đăng ký thi hay bảo hiểm qua đường link lạ. Tuyệt đối không bấm link lạ, không đọc mã OTP và không chuyển tiền vội.');
+      }
+    }
+
+    let recognition = null;
+    let listening = false;
+    function toggleQuickVoice() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const out = document.getElementById('quickVoiceResult');
+      const label = document.getElementById('quickMicText');
+      if (!SR) {
+        out.classList.remove('hidden');
+        out.textContent = 'Trình duyệt này chưa hỗ trợ Micro. Phụ huynh hãy mở bằng Google Chrome trên điện thoại để hỏi bằng giọng nói nhé!';
+        return;
+      }
+      if (listening && recognition) {
+        recognition.stop();
+        return;
+      }
+      recognition = new SR();
+      recognition.lang = 'vi-VN';
+      recognition.interimResults = false;
+      recognition.onstart = () => {
+        listening = true;
+        label.textContent = 'Đang nghe...';
+        out.classList.remove('hidden');
+        out.textContent = 'Phụ huynh hãy nói câu hỏi vào điện thoại (ví dụ: “Cách đóng học phí”, “Lừa đảo”)...';
+      };
+      recognition.onresult = (e) => {
+        const q = e.results[0][0].transcript;
+        const lower = q.toLowerCase();
+        let reply = 'Tôi đã nghe câu hỏi: “' + q + '”. Phụ huynh hãy bấm vào các mục phía trên để xem hướng dẫn chi tiết từng bước.';
+        if (lower.includes('học phí') || lower.includes('tiền ăn')) {
+          switchTab('tuition');
+          reply = 'Tôi đã mở mục Đóng học phí. Phụ huynh có thể bấm nút màu vàng để tập đóng học phí giả lập ngay nhé!';
+        } else if (lower.includes('điểm') || lower.includes('thông báo') || lower.includes('lịch')) {
+          switchTab('lookup');
+          reply = 'Tôi đã mở mục Tra cứu điểm và thông báo từ nhà trường.';
+        } else if (lower.includes('lừa đảo') || lower.includes('tai nạn') || lower.includes('link')) {
+          switchTab('alert');
+          reply = 'Tôi đã mở mục Cảnh giác giả mạo nhà trường. Tuyệt đối không bấm link lạ hay chuyển tiền vội!';
+        }
+        out.textContent = '🤖 ' + reply;
+        speakText(reply);
+      };
+      recognition.onerror = () => {
+        out.textContent = 'Không nghe rõ hoặc chưa cấp quyền Micro. Phụ huynh thử bấm lại nhé!';
+      };
+      recognition.onend = () => {
+        listening = false;
+        label.textContent = 'Bấm hỏi bằng giọng nói';
+      };
+      recognition.start();
+    }
+  </script>
+</body>
+</html>
